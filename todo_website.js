@@ -1,60 +1,82 @@
-const { createClient } = require('@supabase/supabase-js')
+const { createClient } = require('@supabase/supabase-js');
 
 // Supabase credentials
-const supabaseUrl = 'https://jhzlhurvixuksevatmbw.supabase.co'
-const supabaseKey  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpoemxodXJ2aXh1a3NldmF0bWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAzNzYxMjMsImV4cCI6MjA3NTk1MjEyM30.9rbT9A5PxwuUs9tmfHWhkQj8PETrAGntIAJ7XkDvf6o'
+const supabaseUrl = 'https://jhzlhurvixuksevatmbw.supabase.co';
+const supabaseKey  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpoemxodXJ2aXh1a3NldmF0bWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAzNzYxMjMsImV4cCI6MjA3NTk1MjEyM30.9rbT9A5PxwuUs9tmfHWhkQj8PETrAGntIAJ7XkDvf6o';
 
-const supabase = createClient(supabaseUrl, supabaseKey)
+const supabase = createClient(supabaseUrl, supabaseKey);
 
-// Add a new task
-async function addTask(taskText) {
+// 🧩 Function to add a task
+async function addTask(task) {
   const { data, error } = await supabase
     .from('todo_website')
-    .insert([{ task: taskText, is_complete: false }])
+    .insert([{ task, is_complete: false }])
+    .select();
 
-  if (error) console.error('Error adding task:', error)
-  else console.log('Task added:', data)
+  if (error) {
+    console.error('❌ Error adding task:', error.message);
+    return null;
+  }
+  console.log('✅ Task added:', data);
+  return data;
 }
 
-// List all tasks
-async function listTasks() {
+async function getTasks() {
   const { data, error } = await supabase
     .from('todo_website')
     .select('*')
+    .order('id', { ascending: true });
 
-  if (error) console.error('Error fetching tasks:', error)
-  else console.log('Tasks:', data)
+  if (error) {
+    console.error('❌ Error fetching tasks:', error.message);
+    return [];
+  }
+
+  console.log('📋 Tasks:', data);
+  return data;
 }
 
-// Mark a task complete by id
 async function completeTask(id) {
   const { data, error } = await supabase
     .from('todo_website')
     .update({ is_complete: true })
     .eq('id', id)
+    .select();
 
-  if (error) console.error('Error completing task:', error)
-  else console.log('Task completed:', data)
+  if (error) {
+    console.error('❌ Error completing task:', error.message);
+    return null;
+  }
+  console.log('✅ Task completed:', data);
+  return data;
 }
 
-// Delete a task by id
 async function deleteTask(id) {
   const { data, error } = await supabase
     .from('todo_website')
     .delete()
     .eq('id', id)
+    .select();
 
-  if (error) console.error('Error deleting task:', error)
-  else console.log('Task deleted:', data)
+  if (error) {
+    console.error('❌ Error deleting task:', error.message);
+    return null;
+  }
+  console.log('🗑️ Task deleted:', data);
+  return data;
 }
 
-// Example usage
-(async () => {
-  await addTask('Buy groceries')
-  await addTask('Walk the dog')
-  await listTasks()
-  await completeTask(1)
-  await listTasks()
-  await deleteTask(2)
-  await listTasks()
-})();
+async function main() {
+  console.log('\n--- Running To-Do operations ---\n');
+
+  await addTask('Buy groceries');
+  await addTask('Walk the dog');
+  await getTasks();
+
+  await completeTask(3);
+  await deleteTask(4);
+  await getTasks();
+}
+
+main();
+
