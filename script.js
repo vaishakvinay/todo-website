@@ -2,7 +2,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 // Supabase credentials
 const supabaseUrl = 'https://jhzlhurvixuksevatmbw.supabase.co';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpoemxodXJ2aXh1c...'; // same anon key
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpoemxodXJ2aXh1a3NldmF0bWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAzNzYxMjMsImV4cCI6MjA3NTk1MjEyM30.9rbT9A5PxwuUs9tmfHWhkQj8PETrAGntIAJ7XkDvf6o'; // 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 const taskInput = document.getElementById('taskInput');
